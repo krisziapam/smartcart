@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Dashboard - TrustCart</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<nav class="nav"><div class="nav-inner"><a class="logo" th:href="@{/}"><span class="logo-badge">TC</span> TrustCart</a><div class="nav-links"><a th:href="@{/}">Buyer Shop</a><a th:href="@{/seller}">Seller Center</a></div></div></nav>
+<main class="container">
+    <h1>TrustCart Admin Dashboard</h1>
+    <p class="demo-note">Prototype admin access. Use this page to approve sellers, approve products, update orders, and review refunds.</p>
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+
+    <section class="three-col">
+        <div class="kpi"><span>Pending Sellers</span><strong th:text="${pendingSellers.size()}">0</strong></div>
+        <div class="kpi"><span>Approved Sellers</span><strong th:text="${approvedSellers.size()}">0</strong></div>
+        <div class="kpi"><span>Pending Products</span><strong th:text="${pendingProducts.size()}">0</strong></div>
+    </section>
+
+    <br>
+    <section class="card">
+        <h2>Seller Applications</h2>
+        <table class="table">
+            <thead><tr><th>Store</th><th>Email</th><th>Claim</th><th>Action</th></tr></thead>
+            <tbody>
+            <tr th:if="${pendingSellers.isEmpty()}"><td colspan="4" class="muted">No pending seller applications.</td></tr>
+            <tr th:each="seller : ${pendingSellers}">
+                <td th:text="${seller.storeName}">Store</td>
+                <td th:text="${seller.email}">Email</td>
+                <td th:text="${seller.sustainabilityBadge}">Badge</td>
+                <td style="display:flex;gap:6px;flex-wrap:wrap">
+                    <form th:action="@{/admin/sellers/{id}/approve(id=${seller.id})}" method="post"><button class="btn btn-primary" type="submit">Approve</button></form>
+                    <form th:action="@{/admin/sellers/{id}/reject(id=${seller.id})}" method="post"><button class="btn btn-danger" type="submit">Reject</button></form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <br>
+    <section class="card">
+        <h2>Product Approval Queue</h2>
+        <table class="table">
+            <thead><tr><th>Product</th><th>Seller</th><th>Category</th><th>Price</th><th>Action</th></tr></thead>
+            <tbody>
+            <tr th:if="${pendingProducts.isEmpty()}"><td colspan="5" class="muted">No pending products.</td></tr>
+            <tr th:each="product : ${pendingProducts}">
+                <td><strong th:text="${product.name}">Product</strong><br><span class="muted" th:text="${product.sustainabilityTag}">tag</span></td>
+                <td th:text="${product.seller.storeName}">Seller</td>
+                <td th:text="${product.category.displayName}">Category</td>
+                <td>₱<span th:text="${product.price}">0</span></td>
+                <td style="display:flex;gap:6px;flex-wrap:wrap">
+                    <form th:action="@{/admin/products/{id}/approve(id=${product.id})}" method="post"><button class="btn btn-primary" type="submit">Approve</button></form>
+                    <form th:action="@{/admin/products/{id}/reject(id=${product.id})}" method="post"><button class="btn btn-danger" type="submit">Reject</button></form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <br>
+    <section class="card">
+        <h2>Recent Orders</h2>
+        <table class="table">
+            <thead><tr><th>Order</th><th>Buyer</th><th>Total</th><th>Current Status</th><th>Update</th></tr></thead>
+            <tbody>
+            <tr th:if="${orders.isEmpty()}"><td colspan="5" class="muted">No orders yet.</td></tr>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.orderCode}">Code</td>
+                <td><span th:text="${order.fullName}">Buyer</span><br><span class="muted" th:text="${order.email}">email</span></td>
+                <td>₱<span th:text="${order.total}">0</span></td>
+                <td><span class="badge" th:text="${order.orderStatus.displayName}">Status</span></td>
+                <td>
+                    <form th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post" style="display:flex;gap:6px">
+                        <select name="status"><option th:each="status : ${orderStatuses}" th:value="${status}" th:text="${status.displayName}" th:selected="${status == order.orderStatus}"></option></select>
+                        <button class="btn btn-primary" type="submit">Save</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <br>
+    <section class="card">
+        <h2>Refund Requests</h2>
+        <table class="table">
+            <thead><tr><th>Order Code</th><th>Email</th><th>Reason</th><th>Status</th><th>Update</th></tr></thead>
+            <tbody>
+            <tr th:if="${refunds.isEmpty()}"><td colspan="5" class="muted">No refund requests yet.</td></tr>
+            <tr th:each="refund : ${refunds}">
+                <td th:text="${refund.orderCode}">Code</td>
+                <td th:text="${refund.email}">Email</td>
+                <td><span th:text="${refund.reason}">Reason</span><br><span class="muted" th:text="${refund.evidenceUrl}">Evidence</span></td>
+                <td><span class="badge-warn badge" th:text="${refund.status.displayName}">Status</span></td>
+                <td>
+                    <form th:action="@{/admin/refunds/{id}/status(id=${refund.id})}" method="post" style="display:flex;gap:6px">
+                        <select name="status"><option th:each="status : ${refundStatuses}" th:value="${status}" th:text="${status.displayName}" th:selected="${status == refund.status}"></option></select>
+                        <button class="btn btn-primary" type="submit">Save</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

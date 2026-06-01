@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TrustCart - Buyer Marketplace</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<nav class="nav">
+    <div class="nav-inner">
+        <a class="logo" th:href="@{/}"><span class="logo-badge">TC</span> TrustCart</a>
+        <div class="nav-links">
+            <a th:href="@{/}">Shop</a>
+            <a th:href="@{/track}">Track Order</a>
+            <a th:href="@{/refund}">Refund Center</a>
+            <a th:href="@{/seller}">Become a Seller</a>
+            <a th:href="@{/admin}">Admin</a>
+            <a class="btn-light" th:href="@{/cart}">Cart (<span th:text="${cartCount}">0</span>)</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <section class="hero">
+        <div>
+            <h1>Shop safer with verified sellers and greener choices.</h1>
+            <p>TrustCart is a Shopee-inspired marketplace prototype focused on seller approval, product trust score, transparent checkout, and buyer protection.</p>
+            <div class="footer-actions" style="max-width:420px">
+                <a class="btn btn-primary" th:href="@{/cart}">View Cart</a>
+                <a class="btn btn-light" th:href="@{/seller}">Seller Center</a>
+            </div>
+        </div>
+        <div class="hero-card">
+            <h3 style="margin-top:0">Trust Features</h3>
+            <p>✓ Approved sellers only</p>
+            <p>✓ Product trust and sustainability score</p>
+            <p>✓ Review summary and red-flag display</p>
+            <p>✓ Simulated payment and checkout demo</p>
+        </div>
+    </section>
+
+    <form class="search-card" th:action="@{/}" method="get">
+        <div class="search-row">
+            <input type="text" name="q" placeholder="Search trusted products..." th:value="${query}">
+            <select name="category">
+                <option value="">All Categories</option>
+                <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat.displayName}" th:selected="${selectedCategory == cat}"></option>
+            </select>
+            <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+
+    <div class="section-title">
+        <h2>Available Products</h2>
+        <span class="muted" th:text="${products.size()} + ' items shown'">0 items</span>
+    </div>
+
+    <div class="grid">
+        <article class="product-card" th:each="product : ${products}">
+            <div class="product-art" th:text="${#strings.substring(product.name,0,1)}">P</div>
+            <div class="product-body">
+                <div class="badges">
+                    <span class="badge" th:text="${product.category.displayName}">Category</span>
+                    <span class="badge" th:if="${product.ecoFriendly}">Eco</span>
+                </div>
+                <a class="product-name" th:href="@{/product/{id}(id=${product.id})}" th:text="${product.name}">Product Name</a>
+                <div class="price">₱<span th:text="${product.price}">0</span></div>
+                <div class="muted">Seller: <strong th:text="${product.seller.storeName}">Seller</strong></div>
+                <div class="badges">
+                    <span class="badge">Verified Seller</span>
+                    <span class="badge-gray badge" th:text="${product.sustainabilityTag}">Tag</span>
+                </div>
+                <div class="trust">
+                    <span class="muted">Trust Score</span>
+                    <strong th:text="${product.trustScore} + '/100'">90/100</strong>
+                </div>
+                <form th:action="@{/cart/add/{id}(id=${product.id})}" method="post" class="footer-actions">
+                    <input type="hidden" name="quantity" value="1">
+                    <a class="btn btn-outline" th:href="@{/product/{id}(id=${product.id})}">Details</a>
+                    <button class="btn btn-primary" type="submit">Add</button>
+                </form>
+            </div>
+        </article>
+    </div>
+</main>
+</body>
+</html>

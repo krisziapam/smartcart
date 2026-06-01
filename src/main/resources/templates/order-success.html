@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order Success - TrustCart</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<nav class="nav"><div class="nav-inner"><a class="logo" th:href="@{/}"><span class="logo-badge">TC</span> TrustCart</a><div class="nav-links"><a th:href="@{/}">Shop</a><a th:href="@{/track}">Track Order</a><a th:href="@{/refund}">Refund Center</a></div></div></nav>
+<main class="container">
+    <section class="card">
+        <h1>Order Placed Successfully</h1>
+        <p class="alert alert-success" th:if="${message}" th:text="${message}">Success</p>
+        <h2>Order Code: <span th:text="${order.orderCode}">TC</span></h2>
+        <p>Save this order code for tracking and refund demo.</p>
+        <p><strong>Email:</strong> <span th:text="${order.email}">email</span></p>
+        <p><strong>Payment:</strong> <span th:text="${order.paymentMethod.displayName}">payment</span></p>
+        <p><strong>Payment Status:</strong> <span th:text="${order.paymentStatus}">status</span></p>
+        <p><strong>Total:</strong> ₱<span th:text="${order.total}">0</span></p>
+        <div class="footer-actions" style="max-width:520px">
+            <a class="btn btn-primary" th:href="@{/track(orderCode=${order.orderCode},email=${order.email})}">Track This Order</a>
+            <a class="btn btn-light" th:href="@{/refund(orderCode=${order.orderCode})}">Request Refund</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

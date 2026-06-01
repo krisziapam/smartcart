@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Seller Dashboard - TrustCart</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<nav class="nav"><div class="nav-inner"><a class="logo" th:href="@{/}"><span class="logo-badge">TC</span> TrustCart</a><div class="nav-links"><a th:href="@{/}">Buyer Shop</a><a th:href="@{/seller/products/new}">Add Product</a><form th:action="@{/seller/logout}" method="post"><button class="btn btn-outline" type="submit">Logout</button></form></div></div></nav>
+<main class="container">
+    <div class="section-title"><h1>Seller Dashboard</h1><a class="btn btn-primary" th:href="@{/seller/products/new}">Add Product</a></div>
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+    <section class="three-col">
+        <div class="kpi"><span>Store</span><strong th:text="${seller.storeName}">Store</strong></div>
+        <div class="kpi"><span>Status</span><strong th:text="${seller.status}">APPROVED</strong></div>
+        <div class="kpi"><span>Reliability</span><strong th:text="${seller.reliabilityScore} + '/100'">90/100</strong></div>
+    </section>
+    <br>
+    <section class="card">
+        <h2>My Products</h2>
+        <table class="table">
+            <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Trust</th></tr></thead>
+            <tbody><tr th:each="product : ${products}"><td th:text="${product.name}">Product</td><td th:text="${product.category.displayName}">Category</td><td>₱<span th:text="${product.price}">0</span></td><td><span class="badge" th:text="${product.status}">Status</span></td><td th:text="${product.trustScore} + '/100'">0</td></tr></tbody>
+        </table>
+    </section>
+    <br>
+    <section class="card">
+        <h2>Recent Platform Orders</h2>
+        <p class="muted">For prototype demo, this shows recent orders from the marketplace.</p>
+        <table class="table"><thead><tr><th>Order</th><th>Buyer</th><th>Status</th><th>Total</th></tr></thead><tbody><tr th:each="order : ${orders}"><td th:text="${order.orderCode}">Code</td><td th:text="${order.fullName}">Buyer</td><td th:text="${order.orderStatus.displayName}">Status</td><td>₱<span th:text="${order.total}">0</span></td></tr></tbody></table>
+    </section>
+</main>
+</body>
+</html>

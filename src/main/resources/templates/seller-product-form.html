@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Add Product - TrustCart</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<nav class="nav"><div class="nav-inner"><a class="logo" th:href="@{/}"><span class="logo-badge">TC</span> TrustCart</a><div class="nav-links"><a th:href="@{/seller/dashboard}">Seller Dashboard</a></div></div></nav>
+<main class="container">
+    <section class="card" style="max-width:760px;margin:auto">
+        <h1>Add Product</h1>
+        <p class="demo-note">New products are pending by default. Admin must approve before it appears in the buyer marketplace.</p>
+        <form th:action="@{/seller/products}" method="post">
+            <label>Product Name</label><input required name="name">
+            <label>Description</label><textarea required name="description"></textarea>
+            <label>Category</label><select required name="category"><option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat.displayName}"></option></select>
+            <label>Price</label><input required type="number" step="0.01" min="1" name="price">
+            <label>Stock</label><input required type="number" min="0" name="stock">
+            <label>Sustainability Tag</label><input required name="sustainabilityTag" placeholder="Plastic-Free Packaging, Locally Sourced, etc.">
+            <label>Image URL optional</label><input name="imageUrl" placeholder="Optional">
+            <br><br>
+            <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="ecoFriendly" value="true" style="width:auto"> Mark as eco-friendly</label>
+            <br>
+            <button class="btn btn-primary" type="submit" style="width:100%">Submit Product for Approval</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

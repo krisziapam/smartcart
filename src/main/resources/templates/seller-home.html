@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Seller Center - TrustCart</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<nav class="nav"><div class="nav-inner"><a class="logo" th:href="@{/}"><span class="logo-badge">TC</span> TrustCart</a><div class="nav-links"><a th:href="@{/}">Buyer Shop</a><a th:href="@{/seller/login}">Seller Login</a><a th:href="@{/seller/apply}">Apply as Seller</a><a th:href="@{/admin}">Admin</a></div></div></nav>
+<main class="container">
+    <section class="seller-hero">
+        <div>
+            <h1>TrustCart Seller Center</h1>
+            <p>Like Shopee, the main platform is for buyers. Sellers use a separate Seller Center to apply, login, add products, and manage listings.</p>
+            <div class="footer-actions" style="max-width:480px">
+                <a class="btn btn-primary" th:href="@{/seller/login}">Seller Login</a>
+                <a class="btn btn-light" th:href="@{/seller/apply}">Become a Seller</a>
+            </div>
+        </div>
+        <div class="card">
+            <h2>Seller Approval Flow</h2>
+            <p>1. Seller submits application.</p>
+            <p>2. Admin approves or rejects seller.</p>
+            <p>3. Approved seller can login.</p>
+            <p>4. Seller submits product.</p>
+            <p>5. Admin approves product before it appears in buyer shop.</p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

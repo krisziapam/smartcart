@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Apply as Seller - TrustCart</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<nav class="nav"><div class="nav-inner"><a class="logo" th:href="@{/}"><span class="logo-badge">TC</span> TrustCart</a><div class="nav-links"><a th:href="@{/}">Buyer Shop</a><a th:href="@{/seller/login}">Seller Login</a></div></div></nav>
+<main class="container">
+    <div class="two-col">
+        <section class="card">
+            <h1>Become a TrustCart Seller</h1>
+            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+            <form th:action="@{/seller/apply}" method="post">
+                <label>Store Name</label>
+                <input required name="storeName" placeholder="Example: Juan's Local Goods">
+                <label>Email</label>
+                <input required type="email" name="email" placeholder="seller@email.com">
+                <label>Phone</label>
+                <input required name="phone" placeholder="09XXXXXXXXX">
+                <label>Business Type</label>
+                <select name="businessType" required>
+                    <option>Local MSME</option><option>Registered Business</option><option>Authorized Reseller</option><option>Sustainable Brand</option>
+                </select>
+                <label>Sustainability Badge Claim</label>
+                <select name="sustainabilityBadge" required>
+                    <option>Locally Sourced</option><option>Plastic-Free Packaging</option><option>Low-Waste Packaging</option><option>Reusable Products</option><option>For Admin Review</option>
+                </select>
+                <br><br>
+                <button class="btn btn-primary" type="submit" style="width:100%">Submit Seller Application</button>
+            </form>
+        </section>
+        <aside class="card">
+            <h2>What Admin Checks</h2>
+            <p>✓ Valid seller information</p>
+            <p>✓ Product authenticity</p>
+            <p>✓ Sustainability claim</p>
+            <p>✓ No misleading listings</p>
+        </aside>
+    </div>
+</main>
+</body>
+</html>
