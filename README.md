@@ -99,3 +99,13 @@ Recommended setup:
 - Product approval is simulated through admin approval.
 - Product reviews and trust scores use sample/rule-based data.
 - Delivery tracking uses mock order statuses.
+
+## Visible Database Files
+
+A `database/` folder is included for instructors who require SQL scripts:
+
+- `database/schema.sql` - PostgreSQL table creation script
+- `database/seed-data.sql` - sample sellers and products
+- `database/README.md` - H2 and PostgreSQL setup guide
+
+Important: The application also creates database tables automatically through Spring Boot JPA/Hibernate. That is why you may not see a manual database script in older copies of the ZIP.
